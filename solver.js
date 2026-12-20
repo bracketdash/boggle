@@ -24,9 +24,9 @@
   const SIZES = { 4: { min: 3 }, 5: { min: 4 }, 6: { min: 4 } };
 
   /* ---------- the dictionary ----------
-     The word list is read into flat arrays by Words.compileTrie (words/words.js);
-     the search steps through it with trie.step(node, letter). The touching
-     cells come from Grid.neighbors (logic/grid.js). */
+     The word list is read into flat arrays by Words.compileTrie (Playset's words
+     plugin); the search steps through it with trie.step(node, letter). The touching
+     cells come from Grid.neighbors (Playset's utils plugin). */
   const Words = (root.Playset && root.Playset.words) || require("playset-words");
   const Grid = (root.Playset && root.Playset.grid) || require("playset/utils").grid;
 
