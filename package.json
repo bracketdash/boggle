@@ -1,0 +1,12 @@
+{
+  "name": "boggle",
+  "private": true,
+  "description": "Type in a Boggle board to see every word on it, best first, with the path that spells each one.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0",
+    "playset-words": "^1.1.0"
+  }
+}
