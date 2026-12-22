@@ -149,11 +149,14 @@
     // (a phone's autocomplete, or a word typed fast) fills the next cells too.
     if (letters.length > 1 && !/^qu$/i.test(text)) {
       const old = state.cells[i];
-      const typed = old && letters[0] === old ? letters.slice(1) : letters;
+      // The old letter may still be there, before or after the new one.
+      const typed = old && letters[0] === old ? letters.slice(1)
+        : old && letters.length === 2 && letters[1] === old ? letters.slice(0, 1) : letters;
       focusCell(fill(i, typed));
       return;
     }
-    const cell = B.cellValue(text);
+    // Deleting clears the whole cell: "Qu" mustn't leave a Q, which is Qu again.
+    const cell = /^delete/.test(e.inputType || "") ? "" : B.cellValue(text);
     const cells = state.cells.slice();
     cells[i] = cell;
     setCells(cells);
