@@ -61,12 +61,6 @@
   stroke-width: var(--link);
 }
 
-.tools {
-  display: flex;
-  gap: var(--ps-space-2);
-  justify-content: center;
-}
-
 .shortest {
   margin: var(--ps-space-4) auto 0;
   width: fit-content;
@@ -155,8 +149,6 @@
 
 .mini text.m-off { fill: var(--ps-muted); }
 .mini text.m-on { fill: var(--ps-on-color); }
-
-.board-wrap + .tools { margin-top: 0; }
 
 .more { margin-top: var(--ps-space-2); }
 
