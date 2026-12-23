@@ -87,7 +87,7 @@ function bruteForce(cells, size, min) {
     for (const ch of w) if ((need[ch] = (need[ch] || 0) + 1) > (have[ch] || 0)) return false;
     return true;
   };
-  return WORDS.filter((w) => w.length >= min && enough(w) && traceable(cells, size, w)).sort();
+  return WORDS.filter((w) => !W.isRude(w) && w.length >= min && enough(w) && traceable(cells, size, w)).sort();
 }
 
 {
@@ -142,6 +142,11 @@ function bruteForce(cells, size, min) {
   const t = Date.now();
   B.solve(B.splitCells("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee".replace(/e/g, (_, i) => "aesrtlni"[i % 8])), 6, { min: 3 });
   check("even a board full of common letters", Date.now() - t < 1500, Date.now() - t);
+}
+
+{
+  const words = B.solve(B.splitCells("shitxxxxxxxxxxxx"), 4).map((w) => w.word);
+  check("rude words are left out", words.includes("hit") && !words.some(W.isRude), words);
 }
 
 /* ---------- saving ---------- */

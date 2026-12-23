@@ -26,6 +26,8 @@
   // The words, and the search over them, come from AnnaGram (Words.grid). The touching cells
   // come from Grid.neighbors (Playset's utils plugin).
   const Words = root.AnnaGram || require("anna-gram");
+  // Swearing and slurs, which the page never brings up by itself. (A browser may hold an AnnaGram from before isRude.)
+  const isRude = Words.isRude || (() => false);
   const Grid = (root.Playset && root.Playset.grid) || require("playset/utils").grid;
 
   /* ---------- boards ---------- */
@@ -82,13 +84,14 @@
   /* ---------- the search ---------- */
 
   /**
-   * Every dictionary word on the board, at least `min` letters long, each with
+   * Every dictionary word on the board but the rude ones, at least `min` letters long, each with
    * one path that spells it. Sorted by points, then length, then A to Z.
    */
   function solve(cells, size, { min = SIZES[size] ? SIZES[size].min : 3 } = {}) {
     const n = size * size;
     if (!Array.isArray(cells) || cells.length !== n || cells.some((c) => !/^[a-z]{1,2}$/.test(c))) return [];
     return Words.grid(cells, neighbors(size), "enable", { min })
+      .filter(({ word }) => !isRude(word))
       .map(({ word, path }) => ({ word, path, points: points(word, size) }))
       .sort(byPoints);
   }

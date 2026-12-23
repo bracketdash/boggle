@@ -11,7 +11,7 @@ Finds every word on a Boggle board, best first, and shows the path that spells e
 
 ## Words and points
 
-Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. Points follow the official tables: 1 for 3 or 4 letters, 2 for 5, 3 for 6, 5 for 7 and 11 for 8 or more. On a 6 × 6 board, words of 9 letters or more score 2 points a letter. The Qu cube counts as two letters.
+Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. Rude words are left out of the answers. Points follow the official tables: 1 for 3 or 4 letters, 2 for 5, 3 for 6, 5 for 7 and 11 for 8 or more. On a 6 × 6 board, words of 9 letters or more score 2 points a letter. The Qu cube counts as two letters.
 
 ## How it works
 
