@@ -1,7 +1,7 @@
 // Boggle Solver checks. Run with: npm test, or node tests/solver.test.js
 "use strict";
 const B = require("../solver.js");
-const W = require("playset-words");
+const W = require("anna-gram");
 const Random = require("playset/utils").random;
 
 const { check, eq, done } = require("./check.js").suite();
@@ -103,7 +103,7 @@ function bruteForce(cells, size, min) {
   cases.push([B.splitCells("qqqqqqqqqqqqqqqq"), 4, 3]);
   cases.push([B.splitCells("quitxxxxxxxxxxxxx"), 4, 3]);
   for (const [cells, size, min] of cases) {
-    const got = B.solve(cells, size, TRIE, { min });
+    const got = B.solve(cells, size, { min });
     const want = bruteForce(cells, size, min);
     if (got.map((w) => w.word).sort().join() !== want.join()) { same = false; console.log("  board", cells.join(""), size, min); }
     if (!got.every((w) => B.validPath(cells, size, w.word, w.path))) paths = false;
@@ -117,30 +117,30 @@ function bruteForce(cells, size, min) {
 }
 {
   const cells = B.splitCells("quitxxxxxxxxxxxxx");
-  const words = B.solve(cells, 4, TRIE).map((w) => w.word);
+  const words = B.solve(cells, 4).map((w) => w.word);
   check("the Qu cube spells qu", words.includes("quit") && words.includes("quiz") === false, words);
-  eq("its path uses one cell for qu", B.solve(cells, 4, TRIE).find((w) => w.word === "quit").path, [0, 1, 2]);
-  const top = B.solve(B.splitCells("serspatglinesers"), 4, TRIE);
+  eq("its path uses one cell for qu", B.solve(cells, 4).find((w) => w.word === "quit").path, [0, 1, 2]);
+  const top = B.solve(B.splitCells("serspatglinesers"), 4);
   check("a famous board", top.length > 1000 && top.some((w) => w.word === "integrals"), top.length);
-  eq("the shortest word counts", B.solve(B.splitCells("catsxxxxxxxxxxxx"), 4, TRIE, { min: 4 }).map((w) => w.word), ["cats"]);
-  eq("an unfinished board finds nothing", B.solve(["c", "a", "t", ""].concat(Array(12).fill("x")), 4, TRIE), []);
-  eq("nor a board of the wrong size", B.solve(B.splitCells("catsxxxxx"), 4, TRIE), []);
+  eq("the shortest word counts", B.solve(B.splitCells("catsxxxxxxxxxxxx"), 4, { min: 4 }).map((w) => w.word), ["cats"]);
+  eq("an unfinished board finds nothing", B.solve(["c", "a", "t", ""].concat(Array(12).fill("x")), 4), []);
+  eq("nor a board of the wrong size", B.solve(B.splitCells("catsxxxxx"), 4), []);
   eq("a bad path is caught", [B.validPath(B.splitCells("catsxxxxxxxxxxxx"), 4, "cat", [0, 1, 2]),
     B.validPath(B.splitCells("catsxxxxxxxxxxxx"), 4, "cat", [0, 1, 3]), B.validPath(B.splitCells("caxxxxxxtxxxxxxx"), 4, "cat", [0, 1, 8]),
     B.validPath(B.splitCells("acxxxxxxxxxxxxxx"), 4, "aca", [0, 1, 0])], [true, false, false, false]);
-  eq("A to Z", B.solve(B.splitCells("catsxxxxxxxxxxxx"), 4, TRIE).sort(B.SORTS.az).map((w) => w.word), ["cat", "cats", "tax"]);
+  eq("A to Z", B.solve(B.splitCells("catsxxxxxxxxxxxx"), 4).sort(B.SORTS.az).map((w) => w.word), ["cat", "cats", "tax"]);
 }
 {
   let slowest = 0;
   for (let seed = 1; seed <= 20; seed++) {
     const cells = B.roll(6, Random.seeded(seed));
     const t = Date.now();
-    B.solve(cells, 6, TRIE, { min: 3 });
+    B.solve(cells, 6, { min: 3 });
     slowest = Math.max(slowest, Date.now() - t);
   }
   check("a 6 × 6 board takes well under a second", slowest < 300, slowest);
   const t = Date.now();
-  B.solve(B.splitCells("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee".replace(/e/g, (_, i) => "aesrtlni"[i % 8])), 6, TRIE, { min: 3 });
+  B.solve(B.splitCells("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee".replace(/e/g, (_, i) => "aesrtlni"[i % 8])), 6, { min: 3 });
   check("even a board full of common letters", Date.now() - t < 1500, Date.now() - t);
 }
 

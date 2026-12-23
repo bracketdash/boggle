@@ -11,7 +11,7 @@ Finds every word on a Boggle board, best first, and shows the path that spells e
 
 ## Words and points
 
-Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with Playset's words plugin. Points follow the official tables: 1 for 3 or 4 letters, 2 for 5, 3 for 6, 5 for 7 and 11 for 8 or more. On a 6 × 6 board, words of 9 letters or more score 2 points a letter. The Qu cube counts as two letters.
+Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. Points follow the official tables: 1 for 3 or 4 letters, 2 for 5, 3 for 6, 5 for 7 and 11 for 8 or more. On a 6 × 6 board, words of 9 letters or more score 2 points a letter. The Qu cube counts as two letters.
 
 ## How it works
 
@@ -19,6 +19,6 @@ The word list is read into a compact letter tree once, the first time a board is
 
 ## Built with
 
-[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the board and moves between squares with the arrow keys, and its words plugin brings the word list and the letter tree the solver walks. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `solver.js` (the rules and the search) and `styles.css`. Open `index.html` straight from disk, or see it live.
+[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the board and moves between squares with the arrow keys, and [AnnaGram](https://bracketdash.github.io/anna-gram/), a word library that plugs into Playset, brings the word list and the letter tree the solver walks. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `solver.js` (the rules and the search) and `styles.css`. Open `index.html` straight from disk, or see it live.
 
 Tests: `npm install`, then `npm test`. `tests/solver.test.js` checks the solver against a plain brute-force search over the whole word list.

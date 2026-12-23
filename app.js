@@ -12,7 +12,6 @@
   };
 
   let state = B.normalize(null);
-  let trie = null;     // built from the word list the first time a board is full
   let results = null;  // the words on the current board, or null while it isn't full
   let shown = PAGE;
   let lit = -1;        // the word whose path is lit on the board
@@ -275,8 +274,7 @@
       paintPath();
       return;
     }
-    if (!trie) trie = Playset.words.compileTrie(Playset.words.packed("enable"));
-    results = B.solve(state.cells, state.size, trie, { min: state.min }).sort(B.SORTS[state.sort]);
+    results = B.solve(state.cells, state.size, { min: state.min }).sort(B.SORTS[state.sort]);
     el.waiting.hidden = true;
     el.found.hidden = false;
     renderWords();

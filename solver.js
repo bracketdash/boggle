@@ -23,11 +23,9 @@
   /** The usual shortest word: 3 letters on the 4 × 4 board, 4 on the bigger ones. */
   const SIZES = { 4: { min: 3 }, 5: { min: 4 }, 6: { min: 4 } };
 
-  /* ---------- the dictionary ----------
-     The word list is read into flat arrays by Words.compileTrie (Playset's words
-     plugin); the search steps through it with trie.step(node, letter). The touching
-     cells come from Grid.neighbors (Playset's utils plugin). */
-  const Words = (root.Playset && root.Playset.words) || require("playset-words");
+  // The words, and the search over them, come from AnnaGram (Words.grid). The touching cells
+  // come from Grid.neighbors (Playset's utils plugin).
+  const Words = (root.Playset && root.Playset.words) || require("anna-gram");
   const Grid = (root.Playset && root.Playset.grid) || require("playset/utils").grid;
 
   /* ---------- boards ---------- */
@@ -87,33 +85,12 @@
    * Every dictionary word on the board, at least `min` letters long, each with
    * one path that spells it. Sorted by points, then length, then A to Z.
    */
-  function solve(cells, size, trie, { min = SIZES[size] ? SIZES[size].min : 3 } = {}) {
+  function solve(cells, size, { min = SIZES[size] ? SIZES[size].min : 3 } = {}) {
     const n = size * size;
     if (!Array.isArray(cells) || cells.length !== n || cells.some((c) => !/^[a-z]{1,2}$/.test(c))) return [];
-    const near = neighbors(size);
-    const codes = cells.map((c) => [...c].map((ch) => ch.charCodeAt(0) - 97));
-    const used = new Uint8Array(n);
-    const path = [];
-    const found = new Map();
-
-    function visit(cell, node, word) {
-      for (const l of codes[cell]) {
-        node = trie.step(node, l);
-        if (node < 0) return;
-      }
-      word += cells[cell];
-      used[cell] = 1;
-      path.push(cell);
-      if (trie.end[node] && word.length >= min && !found.has(word)) found.set(word, path.slice());
-      if (trie.child[node] >= 0) {
-        for (const next of near[cell]) if (!used[next]) visit(next, node, word);
-      }
-      path.pop();
-      used[cell] = 0;
-    }
-    for (let i = 0; i < n; i++) visit(i, 0, "");
-
-    return [...found].map(([word, p]) => ({ word, path: p, points: points(word, size) })).sort(byPoints);
+    return Words.grid(cells, neighbors(size), "enable", { min })
+      .map(({ word, path }) => ({ word, path, points: points(word, size) }))
+      .sort(byPoints);
   }
 
   function byPoints(a, b) {
