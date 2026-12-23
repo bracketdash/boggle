@@ -25,7 +25,7 @@
 
   // The words, and the search over them, come from AnnaGram (Words.grid). The touching cells
   // come from Grid.neighbors (Playset's utils plugin).
-  const Words = (root.Playset && root.Playset.words) || require("anna-gram");
+  const Words = root.AnnaGram || require("anna-gram");
   const Grid = (root.Playset && root.Playset.grid) || require("playset/utils").grid;
 
   /* ---------- boards ---------- */
