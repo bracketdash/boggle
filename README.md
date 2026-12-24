@@ -21,4 +21,4 @@ The word list is read into a compact letter tree once, the first time a board is
 
 [Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the board and moves between squares with the arrow keys, and [AnnaGram](https://bracketdash.github.io/anna-gram/), a word library that plugs into Playset, brings the word list and the letter tree the solver walks. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `solver.js` (the rules and the search) and `styles.css`. Open `index.html` straight from disk, or see it live.
 
-Tests: `npm install`, then `npm test`. `tests/solver.test.js` checks the solver against a plain brute-force search over the whole word list.
+Tests: `npm install`, then `npm test`. `tests/solver.test.js` checks the solver against a plain brute-force search over the whole word list. `tests/page.test.js` checks that `index.html` asks for the newest copy of each file. Run `npm run stamp` after changing one, so nobody's browser mixes the new page with an old file it had saved.
